@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gewinnvergleich selbst prüfen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, sachlich, ermutigend – ein Prüfbogen, kein Spiel
+   IDEA: ein Kontrollblatt mit Stempel – jede Zeile wird abgehakt, und jedes Mal liegt ein neues Blatt auf dem Tisch
+   PICTURE: das Eingabeblatt selbst, mit Haken/Kreuz in jeder Zeile
+   COLOUR and TYPE: Weiß, Tinte #101418, Gelb #ffd84a nur hinter dem Gewinn; Manrope
+   LAYOUT: Situation und Angaben oben, darunter das Rechenblatt, Ergebnis-Leiste am Ende */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--slate:light-dark(#5b6672,#9aa6b2);--line:light-dark(#e3e7eb,#26303a);--soft:light-dark(#f5f7f9,#161d24);--yel:#ffd84a;--ok:light-dark(#1a7f37,#4cc26b);--okbg:light-dark(#e9f6ec,#14301d);--no:light-dark(#b42318,#ff7a6e);--nobg:light-dark(#fdecea,#3a1714);--warn:light-dark(#8a5a00,#f5c451);--warnbg:light-dark(#fff6dc,#3a2e0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}h2{font-size:22px;margin:0 0 12px;font-weight:800}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+.tag{font-size:14px;font-weight:700;color:var(--slate)}
+.intro>.wrap>p{max-width:66ch;margin:0;color:var(--slate)}
+.situ{margin:12px 0 18px;padding:14px 18px;border-left:4px solid var(--yel);background:var(--soft);border-radius:0 10px 10px 0;max-width:78ch}
+.situ h2{font-size:18px;margin:0 0 6px}.situ p{margin:0}
+.facts{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts table{width:100%;border-collapse:collapse;font-size:15px}
+.facts th,.facts td{padding:8px 14px;border-bottom:1px solid var(--line);text-align:left}
+.facts th{background:var(--soft);font-weight:700}
+.facts td.n,.facts th.n{text-align:right;white-space:nowrap}
+.facts tr:last-child td{border-bottom:0}
+.note{font-size:14px;color:var(--slate);margin-top:8px}
+</style>
+<section class="band intro"><div class="wrap">
+  <div class="top">
+    <h1 id="title">Gewinnvergleich</h1>
+    <span class="tag">Bei jedem Aufruf neue Zahlen</span>
+  </div>
+  <div class="situ">
+    <h2>Ausgangssituation</h2>
+    <p id="situ"></p>
+  </div>
+  <p>Rechne die Aufgabe auf deinem Blatt. Trag dann deine Ergebnisse hier ein und klick auf „Ergebnisse prüfen“. Du siehst sofort, welche Werte stimmen. Bei Fehlern bekommst du einen Tipp. Mit „Neue Aufgabe“ bekommst du neue Zahlen.</p>
+  <div class="facts scroll">
+    <table>
+      <thead><tr><th>Angaben</th><th class="n">Anlage A</th><th class="n">Anlage B</th></tr></thead>
+      <tbody id="facts"></tbody>
+    </table>
+  </div>
+  <p class="note">Annahme: Die gesamte Produktionsmenge kann abgesetzt werden.</p>
+</div></section>
+
+<style>
+.sheet{border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row>div{padding:12px 14px}
+.row.head{background:var(--ink);color:var(--bg);font-weight:700}
+.row.sum{background:var(--soft)}
+.row.profit{background:color-mix(in srgb,var(--yel) 30%,var(--bg))}
+.lab b{display:block;font-weight:700}.lab small{color:var(--slate);font-size:13px}
+.cell label{display:none;font-size:13px;font-weight:700;color:var(--slate);margin-bottom:4px}
+.inp{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;transition:border-color .2s,background .2s}
+.inp:focus-within{border-color:var(--ink);outline:3px solid color-mix(in srgb,var(--yel) 70%,transparent)}
+.inp input{flex:1;border:0;background:transparent;color:var(--ink);font:600 16px Manrope,sans-serif;padding:10px 0;min-height:44px;text-align:right;outline:none;width:100%}
+.inp span{color:var(--slate);font-weight:600}
+.inp .mark{width:22px;text-align:center;font-weight:800}
+.cell.ok .inp{border-color:var(--ok);background:var(--okbg)}.cell.ok .mark{color:var(--ok)}
+.cell.no .inp{border-color:var(--no);background:var(--nobg)}.cell.no .mark{color:var(--no)}
+.cell.fol .inp{border-color:var(--warn);background:var(--warnbg)}.cell.fol .mark{color:var(--warn)}
+.fb{font-size:13.5px;line-height:1.4;margin-top:6px}
+.cell.ok .fb{color:var(--ok)}.cell.no .fb{color:var(--no)}.cell.fol .fb{color:var(--warn)}
+.fb .sol{display:block;color:var(--ink);font-weight:700}
+@media(max-width:640px){
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .row .lab{grid-column:1/-1;padding-bottom:0}
+  .row.head{display:none}
+  .cell label{display:block}
+}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Dein Rechenblatt</h2>
+  <p class="note" style="margin:-6px 0 14px">Eingabe mit oder ohne Tausenderpunkte, z. B. 1.250.000 oder 1250000.</p>
+  <form id="f" class="sheet" autocomplete="off" novalidate>
+    <div class="row head"><div>Position</div><div>Anlage A</div><div>Anlage B</div></div>
+    <div id="rows"></div>
+  </form>
+</div></section>
+
+<style>
+.rec{margin-top:24px;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.rec fieldset{border:0;margin:0;padding:0}.rec legend{font-weight:800;font-size:18px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-weight:600}
+.opts input{width:18px;height:18px;accent-color:var(--ink)}
+.rec.ok{border-color:var(--ok);background:var(--okbg)}.rec.no{border-color:var(--no);background:var(--nobg)}
+#recFb{margin-top:8px;font-size:14px}
+.rec.ok #recFb{color:var(--ok)}.rec.no #recFb{color:var(--no)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+button{font:700 16px Manrope,sans-serif;min-height:48px;padding:0 22px;border-radius:12px;cursor:pointer;border:2px solid var(--ink)}
+#check{background:var(--ink);color:var(--bg)}
+#next{background:var(--yel);color:#101418;border-color:var(--yel)}
+#solve,#reset{background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.score{margin-left:auto;font-weight:800;font-size:18px;padding:8px 14px;border-radius:10px;background:var(--soft)}
+.score:empty{display:none}
+@media(max-width:640px){.score{margin-left:0;width:100%;text-align:center}button{flex:1 1 45%}}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="rec" id="rec">
+    <fieldset>
+      <legend>Welche Anlage empfiehlst du?</legend>
+      <div class="opts">
+        <label><input type="radio" name="rec" value="A"> Anlage A</label>
+        <label><input type="radio" name="rec" value="B"> Anlage B</label>
+      </div>
+    </fieldset>
+    <div id="recFb" aria-live="polite"></div>
+  </div>
+  <div class="bar">
+    <button type="button" id="check">Ergebnisse prüfen</button>
+    <button type="button" id="next">Neue Aufgabe</button>
+    <button type="button" id="solve">Lösung anzeigen</button>
+    <button type="button" id="reset">Eingaben löschen</button>
+    <div class="score" id="score" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const eur=n=>n.toLocaleString('de-DE',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})+' €';
+const num=n=>n.toLocaleString('de-DE');
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const SC=[
+ {c:'Holzwerk Berger KG',t:'stellt Holzbausteine für Spielzeughersteller her. Weil die alte Fräsanlage ausfällt, muss eine neue Anlage angeschafft werden.'},
+ {c:'Kunststofftechnik Albers GmbH',t:'produziert Verschlusskappen für Getränkeflaschen. Wegen steigender Nachfrage soll eine zusätzliche Spritzgussanlage angeschafft werden.'},
+ {c:'Druckerei Schäfer OHG',t:'druckt Etiketten für Lebensmittelverpackungen. Die bisherige Druckmaschine ist veraltet und soll ersetzt werden.'},
+ {c:'Metallbau Krüger GmbH',t:'fertigt Schrauben und Muttern für die Möbelindustrie. Für eine neue Produktlinie wird eine weitere Fertigungsanlage benötigt.'},
+ {c:'Bäckerei Lindner KG',t:'beliefert Supermärkte mit Brötchen. Um die Produktion zu automatisieren, soll eine neue Backstraße angeschafft werden.'},
+ {c:'Textilwerk Hoffmann AG',t:'stellt Stoffmasken und Putztücher her. Eine alte Nähanlage soll durch eine moderne Anlage ersetzt werden.'}
+];
+
+/* Zahlen so wählen, dass alles ohne Rundung aufgeht */
+function machine(){
+  const ak=ri(10,60)*100000;
+  const nd=pick([4,5,8,10]);
+  const rw=ri(0,Math.floor(ak*0.2/50000))*50000;
+  const fix=ri(8,35)*10000;
+  const menge=ri(10,50)*100000;
+  const preis=ri(8,30)*5/100;            // 0,40 € … 1,50 €
+  const vk=ri(Math.round(preis*15),Math.round(preis*45))/100; // 15–45 % des Preises
+  return {ak,nd,rw,fix,menge,preis,vk};
+}
+function calc(m,z){
+  const erl=Math.round(m.menge*m.preis);
+  const abs=(m.ak-m.rw)/m.nd;
+  const kap=(m.ak+m.rw)/2;
+  const zin=Math.round(kap*z/100);
+  const son=m.fix;
+  const vari=Math.round(m.vk*m.menge);
+  const ges=abs+zin+son+vari;
+  return {erl,abs,kap,zin,son,var:vari,ges,gew:erl-ges};
+}
+let T; // aktuelle Aufgabe
+function newTask(){
+  for(let i=0;i<500;i++){
+    const z=pick([4,5,6,8]);
+    const A=machine(),B=machine();
+    const a=calc(A,z),b=calc(B,z);
+    const ints=[a,b].every(o=>Object.values(o).every(Number.isInteger));
+    if(!ints||a.gew<50000||b.gew<50000)continue;
+    if(Math.abs(a.gew-b.gew)<20000)continue;
+    T={sc:pick(SC),z,A,B,a,b};return;
+  }
+  // Rückfall: bekannte Aufgabe
+  const A={ak:2500000,nd:8,rw:100000,fix:150000,menge:3000000,preis:0.75,vk:0.2},B={ak:4000000,nd:8,rw:400000,fix:120000,menge:3600000,preis:0.6,vk:0.15};
+  T={sc:SC[0],z:5,A,B,a:calc(A,5),b:calc(B,5)};
+}
+
+const R=[
+ {k:'erl',t:'Jahreserlös',s:'Produktionsmenge × Stückerlös',tip:'Multipliziere die Produktionskapazität mit dem Stückerlös.'},
+ {k:'abs',t:'kalkulatorische Abschreibungen',s:'(Anschaffungskosten − Restwert) : Nutzungsdauer',tip:'Ziehe zuerst den Restwert von den Anschaffungskosten ab und teile dann durch die Nutzungsdauer.'},
+ {k:'kap',t:'durchschnittl. gebundenes Kapital',s:'(Anschaffungskosten + Restwert) : 2',tip:'Hier wird der Restwert addiert, nicht abgezogen. Dann durch 2 teilen.'},
+ {k:'zin',t:'kalkulatorische Zinsen',s:'durchschnittl. geb. Kapital × kalk. Zinssatz',tip:'Nimm das durchschnittlich gebundene Kapital (nicht die Anschaffungskosten) mal den Zinssatz.'},
+ {k:'son',t:'fixe Kosten p.a.',s:'aus den Angaben übernehmen',tip:'Dieser Wert steht direkt in der Angabentabelle.'},
+ {k:'var',t:'variable Kosten p.a.',s:'variable Stückkosten × Produktionsmenge',tip:'Multipliziere die variablen Stückkosten mit der Produktionskapazität.'},
+ {k:'ges',t:'Gesamtkosten p.a.',s:'Abschreibungen + Zinsen + fixe + variable Kosten',sum:true,tip:'Addiere Abschreibungen, Zinsen, fixe und variable Kosten. Das gebundene Kapital gehört nicht dazu!'},
+ {k:'gew',t:'Jahresgewinn',s:'Erlös − Gesamtkosten',profit:true,tip:'Ziehe die Gesamtkosten vom Jahreserlös ab.'}
+];
+
+$('rows').innerHTML=R.map(r=>`<div class="row${r.sum?' sum':''}${r.profit?' profit':''}">
+  <div class="lab"><b>${r.t}</b><small>${r.s}</small></div>
+  ${['A','B'].map(x=>`<div class="cell" id="c-${r.k}${x}">
+    <label for="i-${r.k}${x}">Anlage ${x}</label>
+    <div class="inp"><input id="i-${r.k}${x}" inputmode="decimal" aria-describedby="fb-${r.k}${x}"><span>€</span><span class="mark" aria-hidden="true"></span></div>
+    <div class="fb" id="fb-${r.k}${x}" aria-live="polite"></div></div>`).join('')}
+</div>`).join('');
+
+function render(){
+  const {A,B,z,sc}=T;
+  $('title').textContent='Gewinnvergleich: '+sc.c;
+  $('situ').textContent=`Die ${sc.c} ${sc.t} Zur Auswahl stehen zwei Anlagen (Anlage A und Anlage B) mit unterschiedlichen Kosten und Leistungsdaten. Mithilfe der Gewinnvergleichsrechnung soll entschieden werden, welche Anlage angeschafft wird.`;
+  const F=[
+    ['Anschaffungskosten',eur(A.ak),eur(B.ak)],
+    ['Nutzungsdauer',A.nd+' Jahre',B.nd+' Jahre'],
+    ['Restwert',eur(A.rw),eur(B.rw)],
+    ['kalkulatorischer Zins',z+' %',z+' %'],
+    ['fixe Kosten p.a.',eur(A.fix),eur(B.fix)],
+    ['variable Stückkosten',eur(A.vk),eur(B.vk)],
+    ['Produktionskapazität pro Jahr',num(A.menge)+' Stück',num(B.menge)+' Stück'],
+    ['Stückerlös',eur(A.preis),eur(B.preis)]
+  ];
+  $('facts').innerHTML=F.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td></tr>`).join('');
+}
+
+function parse(v){
+  v=(v||'').replace(/€|\s|eur/gi,'');
+  if(!v)return null;
+  if(v.includes(',')){v=v.replace(/\./g,'').replace(',','.')}
+  else if(/^-?\d{1,3}(\.\d{3})+$/.test(v)){v=v.replace(/\./g,'')}
+  const n=Number(v);return isFinite(n)?n:NaN;
+}
+const near=(a,b)=>Math.abs(a-b)<=1;
+const isNum=n=>typeof n==='number'&&!Number.isNaN(n);
+
+function setCell(id,state,mark,msg){
+  const c=$('c-'+id);
+  c.classList.remove('ok','no','fol');if(state)c.classList.add(state);
+  c.querySelector('.mark').textContent=mark;
+  $('fb-'+id).textContent=msg;
+}
+
+function check(){
+  let ok=0,total=0;const val={};
+  for(const x of ['A','B']){
+    const sol=x==='A'?T.a:T.b,m=T[x];
+    for(const r of R){
+      const id=r.k+x,n=parse($('i-'+id).value);val[id]=n;total++;
+      if(n===null){setCell(id,'no','–','Noch kein Wert eingetragen.');continue}
+      if(Number.isNaN(n)){setCell(id,'no','✗','Bitte nur eine Zahl eingeben.');continue}
+      if(near(n,sol[r.k])){ok++;setCell(id,'ok','✓','Richtig!');continue}
+      if(r.k==='ges'){
+        const p=['abs','zin','son','var'].map(k=>val[k+x]);
+        if(p.every(isNum)){
+          const s=p.reduce((a,b)=>a+b,0);
+          if(isNum(val['kap'+x])&&near(n,s+val['kap'+x])){setCell(id,'no','✗','Das gebundene Kapital ist kein Kostenbestandteil – lass es bei der Summe weg.');continue}
+          if(near(n,s)){setCell(id,'fol','≈','Folgefehler: Deine Addition stimmt, aber mindestens ein Kostenwert darüber ist falsch.');continue}
+        }
+      }
+      if(r.k==='gew'&&isNum(val['erl'+x])&&isNum(val['ges'+x])&&near(n,val['erl'+x]-val['ges'+x])){
+        setCell(id,'fol','≈','Folgefehler: Erlös − Kosten ist richtig gerechnet, aber ein Wert darüber stimmt nicht.');continue}
+      if(r.k==='zin'&&isNum(val['kap'+x])&&!near(val['kap'+x],sol.kap)&&near(n,val['kap'+x]*T.z/100)){
+        setCell(id,'fol','≈','Folgefehler: Zinssatz richtig angewendet, aber dein gebundenes Kapital stimmt nicht.');continue}
+      if(r.k==='zin'&&near(n,m.ak*T.z/100)){setCell(id,'no','✗','Du hast mit den Anschaffungskosten gerechnet. Nimm das durchschnittlich gebundene Kapital.');continue}
+      if(r.k==='abs'&&near(n,(m.ak+m.rw)/m.nd)){setCell(id,'no','✗','Der Restwert muss abgezogen werden, nicht addiert.');continue}
+      if(r.k==='abs'&&near(n,m.ak/m.nd)){setCell(id,'no','✗','Du hast den Restwert vergessen. Ziehe ihn vor dem Teilen ab.');continue}
+      if(r.k==='kap'&&near(n,(m.ak-m.rw)/2)){setCell(id,'no','✗','Beim gebundenen Kapital wird der Restwert addiert, nicht abgezogen.');continue}
+      setCell(id,'no','✗','Noch nicht richtig. Tipp: '+r.tip);
+    }
+  }
+  total++;
+  const win=T.a.gew>T.b.gew?'A':'B',lose=win==='A'?'B':'A';
+  const gw=T[win.toLowerCase()].gew,gl=T[lose.toLowerCase()].gew;
+  const rec=$('rec'),fb=$('recFb'),ch=document.querySelector('input[name=rec]:checked');
+  rec.classList.remove('ok','no');
+  if(!ch){rec.classList.add('no');fb.textContent='Bitte wähle eine Anlage aus.'}
+  else if(ch.value===win){ok++;rec.classList.add('ok');fb.textContent=`Richtig! Anlage ${win} erzielt mit ${eur(gw)} einen um ${eur(gw-gl)} höheren Jahresgewinn als Anlage ${lose} (${eur(gl)}).`}
+  else{rec.classList.add('no');fb.textContent='Nicht ganz. Vergleiche die beiden Jahresgewinne: Die Anlage mit dem höheren Gewinn ist zu empfehlen.'}
+  $('score').textContent=ok===total?`Alles richtig – ${ok} von ${total}!`:`${ok} von ${total} richtig`;
+  $('score').style.background=ok===total?'var(--yel)':'';$('score').style.color=ok===total?'#101418':'';
+}
+
+function solve(){
+  for(const x of ['A','B']){const sol=x==='A'?T.a:T.b;
+    for(const r of R){const id=r.k+x,c=$('c-'+id);
+      if(c.classList.contains('ok'))continue;
+      const f=$('fb-'+id);f.textContent='';const s=document.createElement('span');s.className='sol';s.textContent='Lösung: '+eur(sol[r.k]);f.appendChild(s);
+    }}
+  const win=T.a.gew>T.b.gew?'A':'B';
+  $('recFb').textContent=`Lösung: Anlage ${win} wegen des höheren Jahresgewinns.`;
+}
+
+function clearInputs(){
+  for(const r of R)for(const x of ['A','B']){$('i-'+r.k+x).value='';setCell(r.k+x,null,'','')}
+  document.querySelectorAll('input[name=rec]').forEach(i=>i.checked=false);
+  $('rec').classList.remove('ok','no');$('recFb').textContent='';
+  $('score').textContent='';
+}
+function next(){newTask();render();clearInputs();window.scrollTo({top:0,behavior:'smooth'})}
+
+$('check').addEventListener('click',check);
+$('solve').addEventListener('click',solve);
+$('reset').addEventListener('click',clearInputs);
+$('next').addEventListener('click',next);
+$('f').addEventListener('submit',e=>{e.preventDefault();check()});
+$('f').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+document.addEventListener('input',e=>{if(e.target.matches('.inp input'))setCell(e.target.id.slice(2),null,'','')});
+
+newTask();render();
+}
+</script>
+</body>
+</html>
