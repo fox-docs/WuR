@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wirtschaft und Recht – Lern-WebApps</title>
+<meta name="description" content="Übersicht über interaktive Lern-WebApps für den Unterricht in Wirtschaft und Recht.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4f2ee,#121416);
+  --card:light-dark(#ffffff,#1b1f23);
+  --ink:light-dark(#141619,#eceff2);
+  --mute:light-dark(#5b6470,#9aa4af);
+  --line:light-dark(#e2e0da,#2a3037);
+  --thumb:light-dark(#efece6,#22272c);
+  --paper:light-dark(#ffffff,#2b3137);
+  --red:#c8371e; --yel:#ffd84a; --grn:#2f8a4e; --blu:#2f5f9e;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+header{padding:clamp(40px,7vw,80px) 0 clamp(24px,4vw,40px)}
+.kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+h1{font-size:clamp(34px,5.5vw,56px);line-height:1.04;letter-spacing:-.02em;margin:8px 0 14px;font-weight:800;text-wrap:balance}
+header p{max-width:62ch;margin:0;color:var(--mute);font-size:18px}
+
+section{padding-bottom:clamp(40px,6vw,64px)}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--ink);padding-top:14px;margin-bottom:22px}
+.sec-head h2{margin:0;font-size:24px;font-weight:800}
+.sec-head span{color:var(--mute);font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:clamp(16px,2.4vw,28px);list-style:none;margin:0;padding:0}
+.tile{position:relative;display:flex;flex-direction:column;height:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgb(0 0 0 / .35)}
+.thumb{aspect-ratio:16/10;background:var(--thumb);border-bottom:1px solid var(--line)}
+.thumb svg{display:block;width:100%;height:100%}
+.body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--thumb);color:var(--mute)}
+.tile h3{margin:2px 0 0;font-size:20px;line-height:1.2;font-weight:800}
+.tile h3 a{text-decoration:none}
+.tile h3 a::after{content:"";position:absolute;inset:0}
+.tile p{margin:0;color:var(--mute);font-size:15px}
+.go{margin-top:auto;padding-top:8px;font-weight:700;font-size:15px;color:var(--red)}
+.tile:hover .go{text-decoration:underline}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);font-size:14px}
+
+/* Thumbnail-Farben, die mit dem Farbschema wechseln */
+.t-paper{fill:var(--paper)}
+.t-ink{fill:var(--ink)}
+.t-mute{fill:var(--mute)}
+.t-line{stroke:var(--line)}
+.t-stroke{stroke:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Wirtschaft und Recht</div>
+  <h1>Lern-WebApps</h1>
+  <p>Interaktive Übungen und Erklärseiten zum selbstständigen Lernen. Wähle eine Kachel, um die WebApp zu öffnen – alles läuft direkt im Browser, ohne Anmeldung.</p>
+</div></header>
+
+<main class="wrap">
+
+  <!-- ===== Jahrgangsstufe 12 =====
+       Neue WebApp hinzufügen: einen <li class="tile"> kopieren, Link, Titel, Text und Tags anpassen. -->
+  <section aria-labelledby="j12">
+    <div class="sec-head"><h2 id="j12">Jahrgangsstufe 12</h2><span>3 WebApps</span></div>
+    <ul class="grid">
+
+      <!-- Finanzierungsarten -->
+      <li class="tile">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200">
+            <!-- 2x2-Matrix: Außen/Innen × Eigen/Fremd -->
+            <text x="118" y="30" text-anchor="middle" class="t-mute" font-size="11" font-weight="700">Eigenkapital</text>
+            <text x="222" y="30" text-anchor="middle" class="t-mute" font-size="11" font-weight="700">Fremdkapital</text>
+            <text x="58" y="76" text-anchor="end" class="t-mute" font-size="11" font-weight="700">Außen</text>
+            <text x="58" y="134" text-anchor="end" class="t-mute" font-size="11" font-weight="700">Innen</text>
+            <rect x="68" y="40" width="100" height="52" rx="8" fill="#c8371e"/>
+            <rect x="172" y="40" width="100" height="52" rx="8" fill="#c8371e" opacity=".55"/>
+            <rect x="68" y="96" width="100" height="52" rx="8" fill="#c8371e" opacity=".75"/>
+            <rect x="172" y="96" width="100" height="52" rx="8" fill="#c8371e" opacity=".35"/>
+            <!-- Symbole -->
+            <g fill="#fff">
+              <circle cx="104" cy="66" r="7"/><circle cx="132" cy="66" r="7"/><rect x="96" y="75" width="16" height="6" rx="3"/><rect x="124" y="75" width="16" height="6" rx="3"/>
+              <path d="M210 58h24v18h-24z" opacity=".95"/><path d="M214 63h16v2h-16zM214 68h10v2h-10z" fill="#c8371e"/>
+              <path d="M104 132l10-14 8 8 12-16" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="222" cy="122" r="11" fill="none" stroke="#fff" stroke-width="4"/><path d="M222 116v6l4 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- Leasing / Factoring -->
+            <rect x="68" y="158" width="100" height="24" rx="12" class="t-paper t-stroke" stroke-width="1.5"/>
+            <text x="118" y="174" text-anchor="middle" class="t-ink" font-size="11.5" font-weight="700">Leasing</text>
+            <rect x="172" y="158" width="100" height="24" rx="12" class="t-paper t-stroke" stroke-width="1.5"/>
+            <text x="222" y="174" text-anchor="middle" class="t-ink" font-size="11.5" font-weight="700">Factoring</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Finanzierung</span><span class="tag">Erklärung + Quiz</span></div>
+          <h3><a href="12/Finanzierungsarten.html">Finanzierungsarten verstehen</a></h3>
+          <p>Wie kommt ein Unternehmen an Geld? Außen- und Innenfinanzierung mit Eigen- und Fremdkapital, dazu Leasing und Factoring – jedes Kapitel endet mit Quizfragen.</p>
+          <span class="go">Öffnen →</span>
+        </div>
+      </li>
+
+      <!-- Gewinnvergleich-Checker (Zufallszahlen) -->
+      <li class="tile">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200">
+            <!-- gestapelte Blätter: jedes Mal ein neues -->
+            <rect x="62" y="34" width="176" height="146" rx="10" class="t-paper t-line" stroke-width="2" transform="rotate(-5 150 107)"/>
+            <rect x="70" y="26" width="176" height="146" rx="10" class="t-paper t-stroke" stroke-width="2"/>
+            <text x="86" y="50" class="t-ink" font-size="12" font-weight="800">Anlage A · Anlage B</text>
+            <g class="t-line" stroke-width="1.5"><path d="M82 62h152M82 86h152M82 110h152M82 134h152"/></g>
+            <g class="t-mute">
+              <rect x="86" y="70" width="56" height="7" rx="3.5"/><rect x="86" y="94" width="44" height="7" rx="3.5"/><rect x="86" y="118" width="62" height="7" rx="3.5"/>
+            </g>
+            <rect x="86" y="140" width="110" height="22" rx="4" fill="#ffd84a"/>
+            <text x="92" y="155" fill="#101418" font-size="11.5" font-weight="800">Gewinn</text>
+            <g stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M214 72l5 5 9-10" stroke="#2f8a4e"/><path d="M214 96l5 5 9-10" stroke="#2f8a4e"/>
+              <path d="M215 115l10 10M225 115l-10 10" stroke="#c8371e"/><path d="M210 148l5 5 9-10" stroke="#2f8a4e"/>
+            </g>
+            <!-- Würfel = neue Zahlen -->
+            <g transform="rotate(12 262 56)">
+              <rect x="240" y="34" width="44" height="44" rx="9" fill="#101418" stroke="var(--paper)" stroke-width="2"/>
+              <g fill="#ffd84a"><circle cx="251" cy="45" r="4"/><circle cx="262" cy="56" r="4"/><circle cx="273" cy="67" r="4"/><circle cx="273" cy="45" r="4"/><circle cx="251" cy="67" r="4"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Investitionsrechnung</span><span class="tag">Selbstkontrolle</span></div>
+          <h3><a href="12/Gewinnvergleichsrechnung-Checker.html">Gewinnvergleich selbst prüfen</a></h3>
+          <p>Bei jedem Aufruf neue Zahlen: Gewinnvergleich zweier Anlagen auf dem Blatt rechnen, Ergebnisse eintragen und sofort prüfen – mit Tipps bei Fehlern.</p>
+          <span class="go">Öffnen →</span>
+        </div>
+      </li>
+
+      <!-- Übung Holzwerk Berger KG -->
+      <li class="tile">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200">
+            <!-- Fallbeispiel: Holzwerk – Baumstämme -->
+            <g transform="translate(26 118)">
+              <rect x="0" y="22" width="78" height="20" rx="10" fill="#b07a45"/><ellipse cx="78" cy="32" rx="8" ry="10" fill="#e6c08f"/><ellipse cx="78" cy="32" rx="3.5" ry="4.5" fill="#b07a45"/>
+              <rect x="10" y="2" width="78" height="20" rx="10" fill="#9a6535"/><ellipse cx="88" cy="12" rx="8" ry="10" fill="#e6c08f"/><ellipse cx="88" cy="12" rx="3.5" ry="4.5" fill="#9a6535"/>
+            </g>
+            <text x="28" y="44" class="t-ink" font-size="15" font-weight="800">Holzwerk</text>
+            <text x="28" y="62" class="t-ink" font-size="15" font-weight="800">Berger KG</text>
+            <text x="28" y="82" class="t-mute" font-size="11" font-weight="600">Fallaufgabe</text>
+            <!-- Säulenvergleich A vs B -->
+            <rect x="150" y="22" width="146" height="160" rx="10" class="t-paper t-stroke" stroke-width="2"/>
+            <path d="M168 156h110" class="t-stroke" stroke-width="2"/>
+            <rect x="182" y="92" width="34" height="64" rx="3" class="t-ink"/>
+            <rect x="230" y="70" width="34" height="86" rx="3" fill="#ffd84a"/>
+            <text x="199" y="172" text-anchor="middle" class="t-ink" font-size="12" font-weight="800">A</text>
+            <text x="247" y="172" text-anchor="middle" class="t-ink" font-size="12" font-weight="800">B</text>
+            <text x="223" y="46" text-anchor="middle" class="t-mute" font-size="11" font-weight="700">Gewinn p. a.</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Investitionsrechnung</span><span class="tag">Übung</span></div>
+          <h3><a href="12/Uebung-Gewinnvergleichsrechnung.html">Gewinnvergleichsrechnung: Holzwerk Berger KG</a></h3>
+          <p>Feste Fallaufgabe mit zwei Anlagen: Kosten und Gewinne berechnen, Werte eintragen und Schritt für Schritt kontrollieren lassen.</p>
+          <span class="go">Öffnen →</span>
+        </div>
+      </li>
+
+    </ul>
+  </section>
+
+</main>
+
+<footer><div class="wrap">Wirtschaft und Recht · Lern-WebApps · <a href="https://github.com/fox-docs/WuR">Quellcode auf GitHub</a></div></footer>
+
+</body>
+</html>
