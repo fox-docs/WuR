@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
   <!-- ===== Jahrgangsstufe 12 =====
        Neue WebApp hinzufügen: einen <li class="tile"> kopieren, Link, Titel, Text und Tags anpassen. -->
   <section aria-labelledby="j12">
-    <div class="sec-head"><h2 id="j12">Jahrgangsstufe 12</h2><span>4 WebApps</span></div>
+    <div class="sec-head"><h2 id="j12">Jahrgangsstufe 12</h2><span>5 WebApps</span></div>
     <ul class="grid">
 
       <!-- Finanzierungsarten -->
@@ -199,6 +199,47 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--mute);fo
           <div class="tags"><span class="tag">Finanzierung</span><span class="tag">Interaktives Modell</span></div>
           <h3><a href="https://win-docs.github.io/KI/Aufgaben/WR_12_Leverage-Effekt.html">Der Leverage-Effekt</a></h3>
           <p>Mit dem Schieberegler den Eigenkapitalanteil verändern und beobachten, wie Verschuldungsgrad und Eigenkapitalrentabilität im Vergleich zur Gesamtkapitalrentabilität reagieren.</p>
+          <span class="go">Öffnen ↗</span>
+        </div>
+      </li>
+
+      <!-- Kapitalwert-Labor (externe Seite) -->
+      <li class="tile">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 320 200">
+            <!-- Zeitstrahl: Einzahlungen werden auf t0 abgezinst -->
+            <path d="M30 112h262" class="t-stroke" stroke-width="2"/>
+            <path d="M292 112l-8-5v10z" class="t-ink"/>
+            <!-- Anfangsauszahlung I0 -->
+            <rect x="40" y="112" width="30" height="56" rx="3" fill="#c8371e"/>
+            <text x="55" y="186" text-anchor="middle" class="t-ink" font-size="11" font-weight="800">I₀</text>
+            <!-- Überschüsse: nominal (Umriss) und Barwert (gefüllt, schrumpfend) -->
+            <g class="t-stroke" stroke-width="1.8" fill="none" stroke-dasharray="4 3">
+              <rect x="104" y="60" width="30" height="52" rx="3"/>
+              <rect x="152" y="60" width="30" height="52" rx="3"/>
+              <rect x="200" y="60" width="30" height="52" rx="3"/>
+              <rect x="248" y="60" width="30" height="52" rx="3"/>
+            </g>
+            <rect x="104" y="66" width="30" height="46" rx="3" fill="#2f8a4e"/>
+            <rect x="152" y="73" width="30" height="39" rx="3" fill="#2f8a4e" opacity=".85"/>
+            <rect x="200" y="79" width="30" height="33" rx="3" fill="#2f8a4e" opacity=".7"/>
+            <rect x="248" y="84" width="30" height="28" rx="3" fill="#2f8a4e" opacity=".55"/>
+            <g class="t-mute" font-size="10.5" font-weight="700" text-anchor="middle">
+              <text x="55" y="104">t₀</text><text x="119" y="128">1</text><text x="167" y="128">2</text><text x="215" y="128">3</text><text x="263" y="128">4</text>
+            </g>
+            <!-- Abzinsungspfeil zurück nach t0 -->
+            <path d="M263 52 C230 18 110 18 66 44" stroke="#4a7fc8" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M60 48l12-1-5-10z" fill="#4a7fc8"/>
+            <text x="164" y="22" text-anchor="middle" fill="#4a7fc8" font-size="10.5" font-weight="700">abzinsen</text>
+            <!-- Ergebnis -->
+            <rect x="160" y="146" width="132" height="30" rx="6" fill="#ffd84a"/>
+            <text x="226" y="166" text-anchor="middle" fill="#101418" font-size="13" font-weight="800">K₀ = BW − I₀ &gt; 0</text>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Investitionsrechnung</span><span class="tag">Interaktives Labor</span></div>
+          <h3><a href="https://win-docs.github.io/KI/Aufgaben/WR_12_Dyn_Invest_Kapitalwert.html">Kapitalwert-Labor</a></h3>
+          <p>Was ist Geld morgen wert? Zahlungen ab- und aufzinsen, Kalkulationszins und Nutzungsdauer per Regler ändern und den Kapitalwert live berechnen – mit Rechenweg und Selbsttest.</p>
           <span class="go">Öffnen ↗</span>
         </div>
       </li>
